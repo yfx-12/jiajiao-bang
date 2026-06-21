@@ -1,0 +1,145 @@
+### 注册家长用户
+POST http://localhost:8080/api/user/register
+Content-Type: application/json
+
+{
+  "role": 1,
+  "username": "小明家长",
+  "phone": "13800000000",
+  "password": "123456",
+  "email": "xiaoming@example.com"
+}
+
+### 登录测试
+POST http://localhost:8080/api/user/login
+Content-Type: application/json
+
+{
+  "phone": "13800000000",
+  "password": "123456"
+}
+
+### 获取当前用户信息（需要携带 token）
+GET http://localhost:8080/api/user/me
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJyb2xlIjoxLCJwaG9uZSI6IjEzODAwMDAwMDAwIiwidXNlcklkIjoyLCJzdWIiOiIxMzgwMDAwMDAwMCIsImlhdCI6MTc4MTc2MDg1NywiZXhwIjoxNzgxODQ3MjU3fQ.jvJkWiXysChQ1U-dOIHlV8bzgzXGNmw0c9EtzK91YIY
+
+### 注册教师用户
+POST http://localhost:8080/api/user/register
+Content-Type: application/json
+
+{
+  "role": 2,
+  "username": "张老师",
+  "phone": "13900000000",
+  "password": "123456",
+  "email": "zhang@example.com"
+}
+
+### 1. 教师（手机号13900000000）申请某个需求（先查一个开放中的需求ID）
+POST http://localhost:8080/api/intention
+Content-Type: application/json
+Authorization: Bearer {{teacher_token}}
+
+{
+  "demandId": 1,
+  "message": "我有三年教学经验，想接这个单"
+}
+
+### 2. 家长查看收到的意向（即教师发来的申请）
+GET http://localhost:8080/api/intention/received
+Authorization: Bearer {{parent_token}}
+
+### 3. 家长接受该意向（生成订单）
+PUT http://localhost:8080/api/intention/1?action=accept
+Authorization: Bearer {{parent_token}}
+
+### 教师登录
+POST http://localhost:8080/api/user/login
+Content-Type: application/json
+
+{
+  "phone": "13900000000",
+  "password": "123456"
+}
+
+### 家长登录
+POST http://localhost:8080/api/user/login
+Content-Type: application/json
+
+{
+  "phone": "13800000000",
+  "password": "123456"
+}
+
+### 教师申请需求（发起意向）
+POST http://localhost:8080/api/intention
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJyb2xlIjoyLCJwaG9uZSI6IjEzOTAwMDAwMDAwIiwidXNlcklkIjozLCJzdWIiOiIxMzkwMDAwMDAwMCIsImlhdCI6MTc4MTc4MjQyNSwiZXhwIjoxNzgxODY4ODI1fQ.Iv7uURI5UvvmhdvXjUBVgb2ltbR_mLG1CLrHc-PJFFU
+
+{
+  "demandId": 3,
+  "message": "我有三年教学经验，认真负责，希望接这个单"
+}
+
+### 家长查看收到的意向
+GET http://localhost:8080/api/intention/received
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJyb2xlIjoxLCJwaG9uZSI6IjEzODAwMDAwMDAwIiwidXNlcklkIjoyLCJzdWIiOiIxMzgwMDAwMDAwMCIsImlhdCI6MTc4MTc4MjQ0NywiZXhwIjoxNzgxODY4ODQ3fQ.El9tSDQXOOKK04Wpg6Or2nGAwZJk3Z0To6th7Jt5JFk
+
+### 家长接受意向（生成订单）
+PUT http://localhost:8080/api/intention/1?action=accept
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJyb2xlIjoxLCJwaG9uZSI6IjEzODAwMDAwMDAwIiwidXNlcklkIjoyLCJzdWIiOiIxMzgwMDAwMDAwMCIsImlhdCI6MTc4MTc4MjQ0NywiZXhwIjoxNzgxODY4ODQ3fQ.El9tSDQXOOKK04Wpg6Or2nGAwZJk3Z0To6th7Jt5JFk
+
+
+### 测试订单接口
+GET http://localhost:8080/api/order/my
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJyb2xlIjoxLCJwaG9uZSI6IjEzODAwMDAwMDAwIiwidXNlcklkIjoyLCJzdWIiOiIxMzgwMDAwMDAwMCIsImlhdCI6MTc4MTc4MjQ0NywiZXhwIjoxNzgxODY4ODQ3fQ.El9tSDQXOOKK04Wpg6Or2nGAwZJk3Z0To6th7Jt5JFk
+
+### 管理员登录测试
+POST http://localhost:8080/api/user/login
+Content-Type: application/json
+
+{
+  "phone": "18800000000",
+  "password": "123456"
+}
+
+### 测试统计数据
+GET http://localhost:8080/api/admin/stats
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJyb2xlIjozLCJwaG9uZSI6IjE4ODAwMDAwMDAwIiwidXNlcklkIjoxMywic3ViIjoiMTg4MDAwMDAwMDAiLCJpYXQiOjE3ODE4MDI2MzgsImV4cCI6MTc4MTg4OTAzOH0.VBN_R55ELwsPKF3dJRRrI-5FzSjDxD0bRwQxzL5CSp0
+
+### 测试用户列表
+GET http://localhost:8080/api/admin/users
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJyb2xlIjozLCJwaG9uZSI6IjE4ODAwMDAwMDAwIiwidXNlcklkIjoxMywic3ViIjoiMTg4MDAwMDAwMDAiLCJpYXQiOjE3ODE4MDI2MzgsImV4cCI6MTc4MTg4OTAzOH0.VBN_R55ELwsPKF3dJRRrI-5FzSjDxD0bRwQxzL5CSp0
+
+### 测试需求列表
+GET http://localhost:8080/api/admin/demands
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJyb2xlIjozLCJwaG9uZSI6IjE4ODAwMDAwMDAwIiwidXNlcklkIjoxMywic3ViIjoiMTg4MDAwMDAwMDAiLCJpYXQiOjE3ODE4MDI2MzgsImV4cCI6MTc4MTg4OTAzOH0.VBN_R55ELwsPKF3dJRRrI-5FzSjDxD0bRwQxzL5CSp0
+### 测试评价接口
+POST http://localhost:8080/api/order/1/rate?role=1&comment=测试评价内容&rating=5
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJyb2xlIjoxLCJwaG9uZSI6IjEzODAwMDAwMDAwIiwidXNlcklkIjoyLCJzdWIiOiIxMzgwMDAwMDAwMCIsImlhdCI6MTc4MTc4MjQ0NywiZXhwIjoxNzgxODY4ODQ3fQ.El9tSDQXOOKK04Wpg6Or2nGAwZJk3Z0To6th7Jt5JFk
+### 测试评价接口
+POST http://localhost:8080/api/user/login
+Content-Type: application/json
+
+{
+  "phone": "18800000000",
+  "password": "123456"
+}
+
+###
+GET http://localhost:8080/api/resume/ratings/15
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJyb2xlIjoyLCJwaG9uZSI6IjE1ODAwMDAwMDAwIiwidXNlcklkIjoxNSwic3ViIjoiMTU4MDAwMDAwMDAiLCJpYXQiOjE3ODE4NjMwNzUsImV4cCI6MTc4MTk0OTQ3NX0.F8dovMgT7Io-ORWfChPAfCMYVRM2qp2vhT35dwoCl-c
+###
+GET http://localhost:8080/api/dict/subjects
+###
+GET http://localhost:8080/api/dict/grades
+### 查看杨柳老师收到的意向
+GET http://localhost:8080/api/intention/received
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJyb2xlIjoyLCJwaG9uZSI6IjE1ODAwMDAwMDAwIiwidXNlcklkIjoxNSwic3ViIjoiMTU4MDAwMDAwMDAiLCJpYXQiOjE3ODE4Nzc4NzAsImV4cCI6MTc4MTk2NDI3MH0.FvcYH8CJxLrk4QhN2lMqKTqZVYClo3I4ySTewbwuGTc
+###
+GET http://localhost:8080/api/resume/ratings/15
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJyb2xlIjoyLCJwaG9uZSI6IjE1ODAwMDAwMDAwIiwidXNlcklkIjoxNSwic3ViIjoiMTU4MDAwMDAwMDAiLCJpYXQiOjE3ODE4Nzc4NzAsImV4cCI6MTc4MTk2NDI3MH0.FvcYH8CJxLrk4QhN2lMqKTqZVYClo3I4ySTewbwuGTc
+
+###
+GET http://localhost:8080/api/order/1
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJyb2xlIjozLCJwaG9uZSI6IjE4ODAwMDAwMDAwIiwidXNlcklkIjoxMywic3ViIjoiMTg4MDAwMDAwMDAiLCJpYXQiOjE3ODE5Mjg2MzEsImV4cCI6MTc4MjAxNTAzMX0.P9n7mxlyzMlIBr-pMlpCJtZalz5sZRyBHoID_AP-_LU
